@@ -1,0 +1,237 @@
+.page {
+	display: grid;
+	grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+	gap: var(--space-4);
+	height: 100%;
+	padding: var(--space-4);
+}
+
+.side {
+	display: grid;
+	grid-template-rows: minmax(0, 1.45fr) minmax(0, 1fr);
+	gap: var(--space-4);
+	min-height: 0;
+	min-width: 0;
+}
+
+.queuePanel,
+.mapPanel,
+.trucksPanel {
+	min-height: 0;
+}
+
+.queue {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: var(--space-3);
+	list-style: none;
+}
+
+.count {
+	padding: 2px 10px;
+	border-radius: var(--radius-pill);
+	background: var(--color-surface-raised);
+	border: 1px solid var(--color-border);
+	color: var(--color-text);
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	white-space: nowrap;
+}
+
+.trucks {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--font-size-sm);
+}
+
+.trucks th,
+.trucks td {
+	padding: 7px var(--space-3);
+	border-bottom: 1px solid var(--color-border);
+	text-align: left;
+	white-space: nowrap;
+}
+
+.trucks thead th {
+	position: sticky;
+	top: 0;
+	background: var(--color-surface);
+	color: var(--color-muted);
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	z-index: 1;
+}
+
+.trucks tbody tr:hover {
+	background: var(--color-surface-raised);
+}
+
+.selectedRow {
+	background: var(--color-info-tint);
+}
+
+.truckButton {
+	padding: 2px 6px;
+	margin-left: -6px;
+	border: 1px solid transparent;
+	border-radius: var(--radius-sm);
+	background: transparent;
+	font-weight: var(--font-weight-bold);
+	letter-spacing: 0.02em;
+	cursor: pointer;
+}
+
+.truckButton:hover {
+	border-color: var(--color-border-strong);
+}
+
+.trucks .right {
+	text-align: right;
+}
+
+.link {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+}
+
+.age {
+	color: var(--color-muted);
+	font-size: var(--font-size-xs);
+}
+
+@media (max-width: 1100px) {
+	.page {
+		grid-template-columns: minmax(0, 1fr);
+		height: auto;
+	}
+
+	.side {
+		grid-template-rows: auto auto;
+	}
+
+	.mapPanel {
+		height: 460px;
+	}
+
+	.queuePanel {
+		max-height: 70vh;
+	}
+}
+
+@media (max-width: 720px) {
+	.page {
+		padding: var(--space-3);
+		gap: var(--space-3);
+	}
+
+	.mapPanel {
+		height: auto;
+	}
+
+	.trucks th:nth-child(5),
+	.trucks td:nth-child(5),
+	.trucks th:nth-child(6),
+	.trucks td:nth-child(6) {
+		display: none;
+	}
+}
+
+.shelved {
+	margin: var(--space-1) var(--space-3) var(--space-3);
+	padding: var(--space-3);
+	border: 1px dashed var(--color-border-strong);
+	border-radius: var(--radius-md);
+	background: var(--color-bg);
+}
+
+.shelvedTitle {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	font-size: var(--font-size-md);
+	font-weight: var(--font-weight-semibold);
+}
+
+.shelvedTitle svg {
+	width: 16px;
+	height: 16px;
+	color: var(--color-muted);
+}
+
+.shelvedCount {
+	padding: 0 8px;
+	border-radius: var(--radius-pill);
+	background: var(--color-surface-raised);
+	border: 1px solid var(--color-border);
+	color: var(--color-muted);
+	font-size: var(--font-size-xs);
+}
+
+.shelvedHint {
+	margin: 4px 0 var(--space-2);
+	color: var(--color-muted);
+	font-size: var(--font-size-xs);
+}
+
+.shelvedItems {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.shelf {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--space-3);
+	padding-top: var(--space-2);
+	border-top: 1px solid var(--color-border);
+}
+
+.shelfMain {
+	min-width: 0;
+}
+
+.shelfTitle,
+.shelfMeta,
+.shelfReason {
+	margin: 0;
+}
+
+.shelfTitle {
+	font-size: var(--font-size-sm);
+}
+
+.shelfMeta {
+	color: var(--color-muted);
+	font-size: var(--font-size-xs);
+}
+
+.shelfReason {
+	font-size: var(--font-size-sm);
+}
+
+.unshelve {
+	flex-shrink: 0;
+	padding: 4px 10px;
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-md);
+	background: transparent;
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	cursor: pointer;
+}
+
+.unshelve:disabled {
+	opacity: 0.45;
+	cursor: progress;
+}

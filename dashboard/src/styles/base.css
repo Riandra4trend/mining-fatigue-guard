@@ -1,0 +1,96 @@
+@import "@fontsource-variable/inter";
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-sans);
+	font-size: var(--font-size-md);
+	line-height: var(--line-height);
+	-webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+a {
+	color: var(--color-info);
+}
+
+:focus-visible {
+	outline: none;
+	box-shadow: var(--focus-ring);
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--color-border-strong);
+	border-radius: var(--radius-pill);
+	border: 2px solid var(--color-surface);
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+@keyframes alarm-blink {
+	50% {
+		opacity: 0.3;
+	}
+}
+
+.alarm-blink {
+	animation: alarm-blink var(--blink-period) steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.alarm-blink {
+		outline: 2px solid var(--color-critical);
+		outline-offset: 2px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0s;
+		animation-iteration-count: 1;
+		transition-duration: 0s;
+	}
+}

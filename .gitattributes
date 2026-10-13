@@ -1,0 +1,6 @@
+# Every text file uses LF line endings in the repository, whatever the platform it was edited on.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.task binary
+*.onnx binary

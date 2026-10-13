@@ -1,0 +1,48 @@
+import { CALIBRATION, CONNECTIVITY, OPERATOR_STATE } from "#/shared/fleet";
+
+export const FLEET_MESSAGE_EN = {
+	TITLE: "Fleet",
+	SUBTITLE: "Cab agents, heartbeats and delivery backlog",
+	STATE: {
+		[OPERATOR_STATE.CALIBRATING]: "Calibrating",
+		[OPERATOR_STATE.NORMAL]: "Normal",
+		[OPERATOR_STATE.CAUTION]: "Caution",
+		[OPERATOR_STATE.ALARM]: "Alarm",
+		[OPERATOR_STATE.UNKNOWN]: "Unknown",
+	},
+	CONNECTIVITY: {
+		[CONNECTIVITY.ONLINE]: "Online",
+		[CONNECTIVITY.DELAYED]: "Delayed",
+		[CONNECTIVITY.OFFLINE]: "No signal",
+	},
+	CALIBRATION: {
+		[CALIBRATION.PENDING]: "Calibrating",
+		[CALIBRATION.CALIBRATED]: "Calibrated",
+		[CALIBRATION.SUSPECT]: "Flagged",
+	},
+	COLUMN_TRUCK: "Truck",
+	COLUMN_OPERATOR: "Operator",
+	COLUMN_STATE: "State",
+	COLUMN_LINK: "Link",
+	COLUMN_SPEED: "Speed",
+	COLUMN_ZONE: "Zone",
+	COLUMN_PERCLOS: "PERCLOS",
+	COLUMN_CALIBRATION: "Baseline",
+	COLUMN_OUTBOX: "Outbox",
+	COLUMN_CONFIG: "Config",
+	COLUMN_AGENT: "Agent",
+	COLUMN_ALERTS: "Open alarms",
+	COLUMN_HEARTBEAT: "Last heartbeat",
+	OUTDATED: "outdated",
+	NO_OPERATOR: "No operator",
+	HAUL_ROAD: "Haul road",
+	SUMMARY_ONLINE: "Reporting",
+	SUMMARY_ATTENTION: "Need attention",
+	SUMMARY_BACKLOG: "Events waiting in cabs",
+	SUMMARY_SILENT: "No signal",
+	pending: (count: number): string => `${count} waiting`,
+	shelved: (count: number): string => `+${count} shelved`,
+	version: (version: number): string => `v${version}`,
+	markerLabel: (truckId: string, state: string, speed: string): string =>
+		`${truckId}, ${state}, ${speed}`,
+} as const;

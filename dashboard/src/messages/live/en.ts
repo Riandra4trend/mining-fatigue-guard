@@ -1,0 +1,17 @@
+export const LIVE_MESSAGE_EN = {
+	QUEUE_TITLE: "Alarm queue",
+	QUEUE_SUBTITLE: "Unacknowledged first, then priority, then waiting time",
+	QUEUE_EMPTY_TITLE: "No open alarms",
+	QUEUE_EMPTY_BODY: "Every alarm has been acknowledged and cleared.",
+	MAP_TITLE: "Pit map",
+	MAP_LABEL: "Map of the pit with zones and truck positions",
+	TRUCKS_TITLE: "Trucks",
+	LEGEND_NORMAL: "Normal",
+	LEGEND_CAUTION: "Caution",
+	LEGEND_ALARM: "Alarm",
+	LEGEND_UNKNOWN: "No signal",
+	LEGEND_NO_STOP: "No-stop zone",
+	NORTH: "N",
+	SCALE: "200 m",
+	waiting: (count: number): string => `${count} unacknowledged`,
+} as const;

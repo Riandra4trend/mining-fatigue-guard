@@ -1,0 +1,54 @@
+# Demo stack: the central API, a simulated fleet of ten cabs and the dashboard on http://localhost:8080.
+# Secrets come from .env (copy .env.example and replace every value); `npm run compose:check` validates this file
+# against .env.example without starting anything.
+name: mining-fatigue-guard
+
+x-python: &python
+  build:
+    context: .
+    dockerfile: Dockerfile
+    args:
+      APP_VERSION: ${APP_VERSION:-0.1.0}
+  environment: &python-env
+    APP_ENV: production
+    LOG_LEVEL: ${LOG_LEVEL:-info}
+    CENTRAL_DEMO_SUPERVISOR_TOKEN: ${CENTRAL_DEMO_SUPERVISOR_TOKEN:?set it in .env}
+    CENTRAL_DEMO_DEVICE_TOKEN_PREFIX: ${CENTRAL_DEMO_DEVICE_TOKEN_PREFIX:?set it in .env}
+
+services:
+  central:
+    <<: *python
+    command: ["sh", "-c", "python -m central_api seed-demo && python -m central_api serve"]
+    environment:
+      <<: *python-env
+      CENTRAL_HOST: 0.0.0.0
+      CENTRAL_PORT: "8000"
+      CENTRAL_DATABASE_URL: sqlite:////data/central.db
+      CENTRAL_CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - central-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  simulator:
+    <<: *python
+    command: ["python", "-m", "fleet_sim", "run", "--central-url", "http://central:8000", "--trucks", "10", "--minutes", "480"]
+    depends_on:
+      central:
+        condition: service_healthy
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: dashboard/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      central:
+        condition: service_healthy
+
+volumes:
+  central-data:

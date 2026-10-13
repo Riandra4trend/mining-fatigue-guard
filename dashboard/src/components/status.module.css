@@ -1,0 +1,90 @@
+.critical {
+	fill: var(--color-critical);
+}
+
+.warning {
+	fill: var(--color-warning);
+}
+
+.normal {
+	fill: var(--color-normal);
+}
+
+.info {
+	fill: var(--color-info);
+}
+
+.unknown {
+	fill: none;
+}
+
+.hollow {
+	fill: none;
+	stroke: var(--color-unknown);
+	stroke-width: 2;
+	stroke-dasharray: 3 2;
+}
+
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 8px;
+	border-radius: var(--radius-pill);
+	border: 1px solid currentColor;
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	line-height: 18px;
+}
+
+.badge-critical {
+	color: var(--color-critical);
+}
+
+.badge-warning {
+	color: var(--color-warning);
+}
+
+.badge-normal {
+	color: var(--color-normal);
+}
+
+.badge-info {
+	color: var(--color-info);
+}
+
+.badge-unknown {
+	color: var(--color-unknown);
+}
+
+.filled {
+	color: var(--color-on-status);
+	border-color: transparent;
+}
+
+.filled svg {
+	fill: var(--color-on-status);
+}
+
+.badge-critical.filled {
+	background: var(--color-critical);
+}
+
+.badge-warning.filled {
+	background: var(--color-warning);
+}
+
+.badge-normal.filled {
+	background: var(--color-normal);
+}
+
+.badge-info.filled {
+	background: var(--color-info);
+}
+
+.badge-unknown.filled {
+	background: var(--color-unknown);
+}

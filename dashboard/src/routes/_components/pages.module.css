@@ -1,0 +1,137 @@
+.page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+	padding: var(--space-4) var(--space-5);
+	max-width: 1480px;
+}
+
+.heading {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--space-3);
+}
+
+.title {
+	margin: 0;
+	font-size: var(--font-size-2xl);
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: -0.01em;
+}
+
+.subtitle {
+	margin: 4px 0 0;
+	color: var(--color-muted);
+}
+
+.centered {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-3);
+	min-height: 60vh;
+	padding: var(--space-6);
+	text-align: center;
+}
+
+.grid {
+	display: grid;
+	gap: var(--space-4);
+}
+
+.kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+	gap: var(--space-3);
+}
+
+.kpi {
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+}
+
+.kpiLabel {
+	margin: 0;
+	color: var(--color-muted);
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.kpiValue {
+	margin: 4px 0 0;
+	font-size: var(--font-size-2xl);
+	font-weight: var(--font-weight-semibold);
+}
+
+.kpiHint {
+	margin: 2px 0 0;
+	color: var(--color-muted);
+	font-size: var(--font-size-xs);
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--font-size-sm);
+}
+
+.table th,
+.table td {
+	padding: 9px var(--space-3);
+	border-bottom: 1px solid var(--color-border);
+	text-align: left;
+	white-space: nowrap;
+}
+
+.table thead th {
+	position: sticky;
+	top: 0;
+	background: var(--color-surface);
+	color: var(--color-muted);
+	font-size: var(--font-size-xs);
+	font-weight: var(--font-weight-semibold);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.table tbody tr:hover {
+	background: var(--color-surface-raised);
+}
+
+.table.compact th,
+.table.compact td {
+	padding-inline: 10px;
+}
+
+.table .right {
+	text-align: right;
+}
+
+.strong {
+	font-weight: var(--font-weight-bold);
+}
+
+.muted {
+	color: var(--color-muted);
+}
+
+.scroll {
+	overflow-x: auto;
+}
+
+@media (max-width: 720px) {
+	.page {
+		padding: var(--space-3);
+	}
+
+	.title {
+		font-size: var(--font-size-xl);
+	}
+}

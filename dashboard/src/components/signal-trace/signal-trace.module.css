@@ -1,0 +1,88 @@
+.figure {
+	position: relative;
+	margin: 0;
+}
+
+.chart {
+	display: block;
+	width: 100%;
+	height: auto;
+	touch-action: none;
+}
+
+.title {
+	fill: var(--color-muted);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.grid {
+	stroke: var(--color-border);
+	stroke-width: 1;
+}
+
+.tick {
+	fill: var(--color-muted);
+	font-size: 11px;
+}
+
+.threshold {
+	stroke: var(--color-muted);
+	stroke-width: 1;
+	stroke-dasharray: 5 4;
+}
+
+.thresholdLabel {
+	fill: var(--color-muted);
+	font-size: 11px;
+}
+
+.line,
+.alertLine {
+	fill: none;
+	stroke-width: 2;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+
+.line {
+	stroke: var(--color-text);
+}
+
+.alertLine {
+	stroke: var(--color-critical);
+}
+
+.event {
+	stroke: var(--color-border-strong);
+	stroke-width: 1;
+}
+
+.crosshair {
+	stroke: var(--color-muted);
+	stroke-width: 1;
+}
+
+.tooltip {
+	position: absolute;
+	top: 6px;
+	transform: translateX(-50%);
+	padding: 6px 10px;
+	border: 1px solid var(--color-border-strong);
+	border-radius: var(--radius-md);
+	background: var(--color-bg);
+	font-size: var(--font-size-xs);
+	line-height: 1.5;
+	pointer-events: none;
+	white-space: nowrap;
+}
+
+.tooltip span {
+	color: var(--color-muted);
+}
+
+.caption {
+	margin-top: var(--space-2);
+	color: var(--color-muted);
+	font-size: var(--font-size-xs);
+}

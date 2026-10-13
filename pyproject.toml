@@ -1,0 +1,70 @@
+[project]
+name = "mining-fatigue-guard"
+version = "0.1.0"
+description = "Workspace root. The product version lives in the root package.json"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "guard-contracts",
+    "guard-edge[mediapipe,detector]",
+    "guard-central",
+    "guard-simulator",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "ruff>=0.14",
+    "mypy>=1.18",
+    "websockets>=15",
+    "httpx2>=2.13",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["contracts", "edge", "central", "simulator"]
+
+[tool.uv.sources]
+guard-contracts = { workspace = true }
+guard-edge = { workspace = true }
+guard-central = { workspace = true }
+guard-simulator = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["contracts/tests", "edge/tests", "central/tests", "simulator/tests", "e2e"]
+pythonpath = ["central/tests", "edge/tests"]
+addopts = "-q --strict-markers --import-mode=importlib"
+markers = [
+    "mediapipe: needs the MediaPipe model file in models/ (skipped when it is missing)",
+    "live: starts a real HTTP server on a loopback port",
+]
+filterwarnings = ["error::DeprecationWarning:edge_agent.*", "error::DeprecationWarning:central_api.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["dashboard", "models", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "C4", "RUF", "ANN", "T20", "PTH", "PL", "BLE"]
+ignore = ["PLR0913", "PLR0917", "PLR2004", "PLR0911", "PLC0415", "ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["ANN", "PLR0915", "N802"]
+"e2e/**" = ["ANN", "PLR0915"]
+"scripts/**" = ["T20"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["guard_contracts", "edge_agent", "central_api", "fleet_sim"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["contracts/guard_contracts", "edge/edge_agent", "central/central_api", "simulator/fleet_sim", "scripts"]
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["mediapipe", "mediapipe.*", "onnxruntime", "onnxruntime.*"]
+ignore_missing_imports = true

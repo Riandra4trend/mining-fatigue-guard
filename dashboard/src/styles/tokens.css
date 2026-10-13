@@ -1,0 +1,60 @@
+/*
+ * Control room design tokens. docs/design-system.md explains each value and its contrast.
+ * Colour is reserved for status: critical, warning, normal and info each keep one meaning everywhere.
+ */
+:root {
+	color-scheme: dark;
+
+	--color-bg: #0b1117;
+	--color-surface: #111a22;
+	--color-surface-raised: #16222d;
+	--color-border: #22303c;
+	--color-border-strong: #33475a;
+	--color-text: #e6edf3;
+	--color-muted: #8b9bab;
+	--color-critical: #ff4d4f;
+	--color-warning: #ffb020;
+	--color-normal: #2ecc71;
+	--color-info: #22d3ee;
+	--color-unknown: #8b9bab;
+	--color-on-status: #0b1117;
+	--color-critical-tint: rgb(255 77 79 / 0.14);
+	--color-warning-tint: rgb(255 176 32 / 0.12);
+	--color-normal-tint: rgb(46 204 113 / 0.12);
+	--color-info-tint: rgb(34 211 238 / 0.12);
+	--color-map-road: #3a4b5b;
+	--color-map-zone: rgb(139 155 171 / 0.08);
+	--color-map-pit: #1a2632;
+
+	--font-sans: "Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif;
+	--font-size-xs: 12px;
+	--font-size-sm: 13px;
+	--font-size-md: 14px;
+	--font-size-lg: 16px;
+	--font-size-xl: 20px;
+	--font-size-2xl: 28px;
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+	--line-height: 1.45;
+
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-5: 20px;
+	--space-6: 24px;
+	--space-8: 32px;
+
+	--radius-sm: 4px;
+	--radius-md: 8px;
+	--radius-lg: 12px;
+	--radius-pill: 999px;
+
+	--nav-width: 76px;
+	--topbar-height: 56px;
+	--blink-period: 1s;
+	--focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-info);
+	--shadow-dialog: 0 24px 64px rgb(0 0 0 / 0.55);
+}

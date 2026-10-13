@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage, logs and packaging output (dashboard/build/ is source, so only a root build/ is ignored)
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+*.log
+*.egg-info/
+/build/
+/dist/
+
+# Node
+node_modules/
+dashboard/dist/
+*.tsbuildinfo
+dashboard/test-results/
+dashboard/playwright-report/
+
+# Runtime data: databases, outboxes, recordings and model files never go into git
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.mp4
+*.avi
+models/*
+!models/README.md
+
+# Secrets: every env file except the committed placeholder (Vite also reads .env.local and .env.[mode])
+.env
+.env.*
+!.env.example
+*.local.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

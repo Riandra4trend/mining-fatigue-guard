@@ -1,0 +1,3223 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Mining Fatigue Guard central API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Api V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/events": {
+      "post": {
+        "summary": "Ingest",
+        "operationId": "ingest_api_v1_ingest_events_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventBatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IngestResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/ingest/heartbeat": {
+      "post": {
+        "summary": "Heartbeat",
+        "operationId": "heartbeat_api_v1_ingest_heartbeat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Heartbeat"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Heartbeat Api V1 Ingest Heartbeat Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/edge/config": {
+      "get": {
+        "summary": "Edge Config",
+        "operationId": "edge_config_api_v1_edge_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts": {
+      "get": {
+        "summary": "List Alerts",
+        "operationId": "list_alerts_api_v1_alerts_get",
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/AlertScope",
+              "default": "open"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlertOut"
+                  },
+                  "title": "Response List Alerts Api V1 Alerts Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{alert_id}": {
+      "get": {
+        "summary": "Get Alert",
+        "operationId": "get_alert_api_v1_alerts__alert_id__get",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{alert_id}/acknowledge": {
+      "post": {
+        "summary": "Acknowledge",
+        "operationId": "acknowledge_api_v1_alerts__alert_id__acknowledge_post",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AckIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlertOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/alerts/{alert_id}/shelve": {
+      "post": {
+        "summary": "Shelve",
+        "operationId": "shelve_api_v1_alerts__alert_id__shelve_post",
+        "parameters": [
+          {
+            "name": "alert_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Alert Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShelveIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShelfOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shelves": {
+      "get": {
+        "summary": "Shelves",
+        "operationId": "shelves_api_v1_shelves_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ShelfOut"
+                  },
+                  "type": "array",
+                  "title": "Response Shelves Api V1 Shelves Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shelves/{shelf_id}/unshelve": {
+      "post": {
+        "summary": "Unshelve",
+        "operationId": "unshelve_api_v1_shelves__shelf_id__unshelve_post",
+        "parameters": [
+          {
+            "name": "shelf_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Shelf Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShelfOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trucks": {
+      "get": {
+        "summary": "Trucks",
+        "operationId": "trucks_api_v1_trucks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TruckOut"
+                  },
+                  "type": "array",
+                  "title": "Response Trucks Api V1 Trucks Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/trucks/{truck_id}": {
+      "get": {
+        "summary": "Truck",
+        "operationId": "truck_api_v1_trucks__truck_id__get",
+        "parameters": [
+          {
+            "name": "truck_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Truck Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TruckOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/events": {
+      "get": {
+        "summary": "Events",
+        "operationId": "events_api_v1_events_get",
+        "parameters": [
+          {
+            "name": "truck_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Truck Id"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Kind"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EventOut"
+                  },
+                  "title": "Response Events Api V1 Events Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/site": {
+      "get": {
+        "summary": "Site Layout",
+        "operationId": "site_layout_api_v1_site_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteLayout"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/session": {
+      "get": {
+        "summary": "Session Info",
+        "operationId": "session_info_api_v1_session_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/shift": {
+      "get": {
+        "summary": "Report",
+        "operationId": "report_api_v1_reports_shift_get",
+        "parameters": [
+          {
+            "name": "shift",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ShiftName"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Shift"
+            }
+          },
+          {
+            "name": "day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Day"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/config": {
+      "get": {
+        "summary": "Get Config",
+        "operationId": "get_config_api_v1_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Put Config",
+        "operationId": "put_config_api_v1_config_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThresholdsUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AckAction": {
+        "type": "string",
+        "enum": [
+          "radio_call",
+          "stop_truck",
+          "operator_swap",
+          "false_alarm"
+        ],
+        "title": "AckAction"
+      },
+      "AckIn": {
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/AckAction"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "title": "AckIn"
+      },
+      "AckOut": {
+        "properties": {
+          "supervisor_name": {
+            "type": "string",
+            "title": "Supervisor Name"
+          },
+          "action": {
+            "type": "string",
+            "title": "Action"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "At"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "occurrences": {
+            "type": "integer",
+            "title": "Occurrences"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supervisor_name",
+          "action",
+          "note",
+          "at",
+          "severity",
+          "occurrences"
+        ],
+        "title": "AckOut"
+      },
+      "AckStats": {
+        "properties": {
+          "acknowledged": {
+            "type": "integer",
+            "title": "Acknowledged"
+          },
+          "awaiting": {
+            "type": "integer",
+            "title": "Awaiting"
+          },
+          "median_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median S"
+          },
+          "p90_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "P90 S"
+          },
+          "within_60s_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Within 60S Share"
+          },
+          "by_action": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "acknowledged",
+          "awaiting",
+          "median_s",
+          "p90_s",
+          "within_60s_share",
+          "by_action"
+        ],
+        "title": "AckStats"
+      },
+      "AlarmTiming": {
+        "properties": {
+          "caution_enter_s": {
+            "type": "number",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Caution Enter S",
+            "default": 1.0
+          },
+          "caution_clear_s": {
+            "type": "number",
+            "maximum": 600.0,
+            "minimum": 1.0,
+            "title": "Caution Clear S",
+            "default": 15.0
+          },
+          "alarm_clear_s": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 0.5,
+            "title": "Alarm Clear S",
+            "default": 2.0
+          },
+          "alarm_min_s": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 0.5,
+            "title": "Alarm Min S",
+            "default": 3.0
+          },
+          "episode_cooldown_s": {
+            "type": "number",
+            "maximum": 1800.0,
+            "minimum": 0.0,
+            "title": "Episode Cooldown S",
+            "default": 60.0
+          }
+        },
+        "type": "object",
+        "title": "AlarmTiming"
+      },
+      "AlertDetailOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "truck_id": {
+            "type": "string",
+            "title": "Truck Id"
+          },
+          "operator_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Id"
+          },
+          "operator_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "state": {
+            "$ref": "#/components/schemas/AlertState"
+          },
+          "requires_ack": {
+            "type": "boolean",
+            "title": "Requires Ack"
+          },
+          "causes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Causes"
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Opened At"
+          },
+          "last_event_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Event At"
+          },
+          "cleared_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cleared At"
+          },
+          "occurrences": {
+            "type": "integer",
+            "title": "Occurrences"
+          },
+          "late": {
+            "type": "boolean",
+            "title": "Late"
+          },
+          "delay_s": {
+            "type": "number",
+            "title": "Delay S"
+          },
+          "zone_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone Id"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y"
+          },
+          "speed_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speed Kmh"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Metrics"
+          },
+          "acknowledged_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged At"
+          },
+          "acknowledged_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged By"
+          },
+          "ack_action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ack Action"
+          },
+          "ack_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ack Note"
+          },
+          "realarmed": {
+            "type": "boolean",
+            "title": "Realarmed"
+          },
+          "shelvable": {
+            "type": "boolean",
+            "title": "Shelvable"
+          },
+          "shelved_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shelved Until"
+          },
+          "trace": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trace"
+          },
+          "events": {
+            "items": {
+              "$ref": "#/components/schemas/EventOut"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "acknowledgements": {
+            "items": {
+              "$ref": "#/components/schemas/AckOut"
+            },
+            "type": "array",
+            "title": "Acknowledgements"
+          },
+          "snapshot": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SnapshotOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "truck_id",
+          "operator_id",
+          "operator_name",
+          "kind",
+          "severity",
+          "state",
+          "requires_ack",
+          "causes",
+          "opened_at",
+          "last_event_at",
+          "cleared_at",
+          "occurrences",
+          "late",
+          "delay_s",
+          "zone_id",
+          "x",
+          "y",
+          "speed_kmh",
+          "metrics",
+          "acknowledged_at",
+          "acknowledged_by",
+          "ack_action",
+          "ack_note",
+          "realarmed",
+          "shelvable",
+          "shelved_until",
+          "trace",
+          "events",
+          "acknowledgements",
+          "snapshot"
+        ],
+        "title": "AlertDetailOut"
+      },
+      "AlertOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "truck_id": {
+            "type": "string",
+            "title": "Truck Id"
+          },
+          "operator_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Id"
+          },
+          "operator_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Name"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "state": {
+            "$ref": "#/components/schemas/AlertState"
+          },
+          "requires_ack": {
+            "type": "boolean",
+            "title": "Requires Ack"
+          },
+          "causes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Causes"
+          },
+          "opened_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Opened At"
+          },
+          "last_event_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Event At"
+          },
+          "cleared_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cleared At"
+          },
+          "occurrences": {
+            "type": "integer",
+            "title": "Occurrences"
+          },
+          "late": {
+            "type": "boolean",
+            "title": "Late"
+          },
+          "delay_s": {
+            "type": "number",
+            "title": "Delay S"
+          },
+          "zone_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone Id"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y"
+          },
+          "speed_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speed Kmh"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Metrics"
+          },
+          "acknowledged_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged At"
+          },
+          "acknowledged_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Acknowledged By"
+          },
+          "ack_action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ack Action"
+          },
+          "ack_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ack Note"
+          },
+          "realarmed": {
+            "type": "boolean",
+            "title": "Realarmed"
+          },
+          "shelvable": {
+            "type": "boolean",
+            "title": "Shelvable"
+          },
+          "shelved_until": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shelved Until"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "truck_id",
+          "operator_id",
+          "operator_name",
+          "kind",
+          "severity",
+          "state",
+          "requires_ack",
+          "causes",
+          "opened_at",
+          "last_event_at",
+          "cleared_at",
+          "occurrences",
+          "late",
+          "delay_s",
+          "zone_id",
+          "x",
+          "y",
+          "speed_kmh",
+          "metrics",
+          "acknowledged_at",
+          "acknowledged_by",
+          "ack_action",
+          "ack_note",
+          "realarmed",
+          "shelvable",
+          "shelved_until"
+        ],
+        "title": "AlertOut"
+      },
+      "AlertScope": {
+        "type": "string",
+        "enum": [
+          "open",
+          "shelved",
+          "recent"
+        ],
+        "title": "AlertScope"
+      },
+      "AlertState": {
+        "type": "string",
+        "enum": [
+          "active_unacknowledged",
+          "cleared_unacknowledged",
+          "active_acknowledged",
+          "closed",
+          "advisory"
+        ],
+        "title": "AlertState"
+      },
+      "CalibrationStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "calibrated",
+          "suspect"
+        ],
+        "title": "CalibrationStatus"
+      },
+      "ComplianceThresholds": {
+        "properties": {
+          "default_speed_limit_kmh": {
+            "type": "number",
+            "maximum": 80.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Default Speed Limit Kmh",
+            "default": 40.0
+          },
+          "overspeed_tolerance_kmh": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Overspeed Tolerance Kmh",
+            "default": 3.0
+          },
+          "overspeed_min_s": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 0.5,
+            "title": "Overspeed Min S",
+            "default": 3.0
+          },
+          "overspeed_clear_s": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 0.5,
+            "title": "Overspeed Clear S",
+            "default": 3.0
+          },
+          "zone_buffer_m": {
+            "type": "number",
+            "maximum": 50.0,
+            "minimum": 0.0,
+            "title": "Zone Buffer M",
+            "default": 5.0
+          },
+          "max_position_accuracy_m": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 2.0,
+            "title": "Max Position Accuracy M",
+            "default": 15.0
+          },
+          "harsh_brake_g": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.05,
+            "title": "Harsh Brake G",
+            "default": 0.2
+          },
+          "harsh_accel_g": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.05,
+            "title": "Harsh Accel G",
+            "default": 0.2
+          },
+          "harsh_min_s": {
+            "type": "number",
+            "maximum": 5.0,
+            "minimum": 0.1,
+            "title": "Harsh Min S",
+            "default": 0.4
+          },
+          "harsh_confirm_speed_change_kmh": {
+            "type": "number",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Harsh Confirm Speed Change Kmh",
+            "default": 4.0
+          },
+          "harsh_cooldown_s": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 0.0,
+            "title": "Harsh Cooldown S",
+            "default": 10.0
+          },
+          "accel_filter_tau_s": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 0.05,
+            "title": "Accel Filter Tau S",
+            "default": 0.3
+          },
+          "stop_speed_kmh": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Stop Speed Kmh",
+            "default": 2.0
+          },
+          "moving_speed_kmh": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Moving Speed Kmh",
+            "default": 5.0
+          },
+          "no_stop_min_s": {
+            "type": "number",
+            "maximum": 600.0,
+            "minimum": 5.0,
+            "title": "No Stop Min S",
+            "default": 20.0
+          },
+          "episode_cooldown_s": {
+            "type": "number",
+            "maximum": 1800.0,
+            "minimum": 0.0,
+            "title": "Episode Cooldown S",
+            "default": 60.0
+          }
+        },
+        "type": "object",
+        "title": "ComplianceThresholds"
+      },
+      "ConfigOut": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "created_by": {
+            "type": "string",
+            "title": "Created By"
+          },
+          "document": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Document"
+          },
+          "trucks_on_version": {
+            "type": "integer",
+            "title": "Trucks On Version"
+          },
+          "trucks_reporting": {
+            "type": "integer",
+            "title": "Trucks Reporting"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "created_at",
+          "created_by",
+          "document",
+          "trucks_on_version",
+          "trucks_reporting"
+        ],
+        "title": "ConfigOut"
+      },
+      "Connectivity": {
+        "type": "string",
+        "enum": [
+          "online",
+          "delayed",
+          "offline"
+        ],
+        "title": "Connectivity"
+      },
+      "EventBatch": {
+        "properties": {
+          "events": {
+            "items": {},
+            "type": "array",
+            "title": "Events"
+          }
+        },
+        "type": "object",
+        "required": [
+          "events"
+        ],
+        "title": "EventBatch"
+      },
+      "EventOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "truck_id": {
+            "type": "string",
+            "title": "Truck Id"
+          },
+          "operator_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Id"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "severity": {
+            "type": "string",
+            "title": "Severity"
+          },
+          "episode_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Episode Id"
+          },
+          "occurrences": {
+            "type": "integer",
+            "title": "Occurrences"
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Occurred At"
+          },
+          "received_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Received At"
+          },
+          "late": {
+            "type": "boolean",
+            "title": "Late"
+          },
+          "zone_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone Id"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y"
+          },
+          "speed_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speed Kmh"
+          },
+          "metrics": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Metrics"
+          },
+          "has_snapshot": {
+            "type": "boolean",
+            "title": "Has Snapshot"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "truck_id",
+          "operator_id",
+          "type",
+          "kind",
+          "severity",
+          "episode_id",
+          "occurrences",
+          "occurred_at",
+          "received_at",
+          "late",
+          "zone_id",
+          "x",
+          "y",
+          "speed_kmh",
+          "metrics",
+          "has_snapshot"
+        ],
+        "title": "EventOut"
+      },
+      "FatigueThresholds": {
+        "properties": {
+          "closed_fraction": {
+            "type": "number",
+            "maximum": 0.95,
+            "minimum": 0.5,
+            "title": "Closed Fraction",
+            "description": "Closure counted as eyes closed (P80)",
+            "default": 0.8
+          },
+          "reopen_fraction": {
+            "type": "number",
+            "maximum": 0.9,
+            "minimum": 0.3,
+            "title": "Reopen Fraction",
+            "description": "Closure below which closed eyes reopen",
+            "default": 0.6
+          },
+          "reopen_frames": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Reopen Frames",
+            "description": "Open frames needed to end a closure",
+            "default": 2
+          },
+          "microsleep_s": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 0.3,
+            "title": "Microsleep S",
+            "default": 0.5
+          },
+          "slow_blink_s": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.15,
+            "title": "Slow Blink S",
+            "default": 0.3
+          },
+          "slow_blink_window_s": {
+            "type": "number",
+            "maximum": 600.0,
+            "minimum": 20.0,
+            "title": "Slow Blink Window S",
+            "default": 60.0
+          },
+          "slow_blink_caution_count": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 2.0,
+            "title": "Slow Blink Caution Count",
+            "default": 4
+          },
+          "perclos_window_s": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 20.0,
+            "title": "Perclos Window S",
+            "default": 60.0
+          },
+          "perclos_caution": {
+            "type": "number",
+            "maximum": 0.6,
+            "minimum": 0.05,
+            "title": "Perclos Caution",
+            "default": 0.15
+          },
+          "perclos_clear": {
+            "type": "number",
+            "maximum": 0.5,
+            "minimum": 0.02,
+            "title": "Perclos Clear",
+            "default": 0.1
+          },
+          "perclos_min_coverage": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.2,
+            "title": "Perclos Min Coverage",
+            "default": 0.5
+          },
+          "yawn_mar_delta": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.1,
+            "title": "Yawn Mar Delta",
+            "description": "Mouth opening above the closed baseline",
+            "default": 0.35
+          },
+          "yawn_min_s": {
+            "type": "number",
+            "maximum": 6.0,
+            "minimum": 0.5,
+            "title": "Yawn Min S",
+            "default": 1.5
+          },
+          "yawn_window_s": {
+            "type": "number",
+            "maximum": 3600.0,
+            "minimum": 60.0,
+            "title": "Yawn Window S",
+            "default": 600.0
+          },
+          "yawn_caution_count": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 2.0,
+            "title": "Yawn Caution Count",
+            "default": 3
+          },
+          "eyes_off_road_yaw_deg": {
+            "type": "number",
+            "maximum": 80.0,
+            "minimum": 10.0,
+            "title": "Eyes Off Road Yaw Deg",
+            "default": 30.0
+          },
+          "eyes_off_road_pitch_deg": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 10.0,
+            "title": "Eyes Off Road Pitch Deg",
+            "default": 22.0
+          },
+          "eyes_off_road_s": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.5,
+            "title": "Eyes Off Road S",
+            "default": 2.0
+          },
+          "nod_pitch_deg": {
+            "type": "number",
+            "maximum": 45.0,
+            "minimum": 5.0,
+            "title": "Nod Pitch Deg",
+            "default": 15.0
+          },
+          "nod_drop_s": {
+            "type": "number",
+            "maximum": 3.0,
+            "minimum": 0.2,
+            "title": "Nod Drop S",
+            "default": 0.8
+          },
+          "min_speed_kmh_for_distraction": {
+            "type": "number",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Min Speed Kmh For Distraction",
+            "default": 5.0
+          },
+          "face_missing_s": {
+            "type": "number",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Face Missing S",
+            "default": 5.0
+          },
+          "phone_detect_hz": {
+            "type": "number",
+            "maximum": 15.0,
+            "minimum": 1.0,
+            "title": "Phone Detect Hz",
+            "description": "How often the object detector runs",
+            "default": 3.0
+          },
+          "phone_min_score": {
+            "type": "number",
+            "maximum": 0.95,
+            "minimum": 0.2,
+            "title": "Phone Min Score",
+            "description": "Detector confidence counted as a phone",
+            "default": 0.5
+          },
+          "phone_window_s": {
+            "type": "number",
+            "maximum": 10.0,
+            "minimum": 0.5,
+            "title": "Phone Window S",
+            "description": "Window a phone must be seen in",
+            "default": 2.0
+          },
+          "phone_min_share": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.3,
+            "title": "Phone Min Share",
+            "description": "Share of detector runs in the window",
+            "default": 0.6
+          },
+          "calibration_s": {
+            "type": "number",
+            "maximum": 300.0,
+            "minimum": 10.0,
+            "title": "Calibration S",
+            "default": 30.0
+          },
+          "calibration_min_face_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.3,
+            "title": "Calibration Min Face Ratio",
+            "default": 0.6
+          },
+          "baseline_drift_ratio": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.05,
+            "title": "Baseline Drift Ratio",
+            "default": 0.25
+          }
+        },
+        "type": "object",
+        "title": "FatigueThresholds"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Heartbeat": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Device Id"
+          },
+          "truck_id": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Truck Id"
+          },
+          "operator_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 40
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Id"
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Sent At"
+          },
+          "state": {
+            "$ref": "#/components/schemas/OperatorState"
+          },
+          "calibration": {
+            "$ref": "#/components/schemas/CalibrationStatus"
+          },
+          "face_visible": {
+            "type": "boolean",
+            "title": "Face Visible"
+          },
+          "position": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Position"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "zone_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone Id"
+          },
+          "perclos": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perclos"
+          },
+          "outbox_depth": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Outbox Depth"
+          },
+          "oldest_pending_s": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oldest Pending S"
+          },
+          "config_version": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Config Version"
+          },
+          "agent_version": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Agent Version"
+          },
+          "uptime_s": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Uptime S"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "truck_id",
+          "sent_at",
+          "state",
+          "calibration",
+          "face_visible",
+          "outbox_depth",
+          "config_version",
+          "agent_version",
+          "uptime_s"
+        ],
+        "title": "Heartbeat"
+      },
+      "HourBucket": {
+        "properties": {
+          "hour": {
+            "type": "integer",
+            "title": "Hour"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Starts At"
+          },
+          "critical": {
+            "type": "integer",
+            "title": "Critical",
+            "default": 0
+          },
+          "warning": {
+            "type": "integer",
+            "title": "Warning",
+            "default": 0
+          },
+          "info": {
+            "type": "integer",
+            "title": "Info",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "hour",
+          "starts_at"
+        ],
+        "title": "HourBucket"
+      },
+      "IngestItemResult": {
+        "properties": {
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
+          },
+          "status": {
+            "$ref": "#/components/schemas/IngestStatus"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "idempotency_key",
+          "status"
+        ],
+        "title": "IngestItemResult"
+      },
+      "IngestResponse": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/IngestItemResult"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results"
+        ],
+        "title": "IngestResponse"
+      },
+      "IngestStatus": {
+        "type": "string",
+        "enum": [
+          "accepted",
+          "duplicate",
+          "rejected"
+        ],
+        "title": "IngestStatus"
+      },
+      "MapLabel": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "at": {
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "at"
+        ],
+        "title": "MapLabel"
+      },
+      "OperatorRow": {
+        "properties": {
+          "operator_id": {
+            "type": "string",
+            "title": "Operator Id"
+          },
+          "operator_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Name"
+          },
+          "trucks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Trucks"
+          },
+          "alerts": {
+            "type": "integer",
+            "title": "Alerts"
+          },
+          "critical": {
+            "type": "integer",
+            "title": "Critical"
+          },
+          "microsleeps": {
+            "type": "integer",
+            "title": "Microsleeps"
+          },
+          "eyes_off_road": {
+            "type": "integer",
+            "title": "Eyes Off Road"
+          },
+          "phone_use": {
+            "type": "integer",
+            "title": "Phone Use"
+          },
+          "fatigue_cautions": {
+            "type": "integer",
+            "title": "Fatigue Cautions"
+          },
+          "overspeed": {
+            "type": "integer",
+            "title": "Overspeed"
+          },
+          "harsh_events": {
+            "type": "integer",
+            "title": "Harsh Events"
+          },
+          "peak_hour": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peak Hour"
+          }
+        },
+        "type": "object",
+        "required": [
+          "operator_id",
+          "operator_name",
+          "trucks",
+          "alerts",
+          "critical",
+          "microsleeps",
+          "eyes_off_road",
+          "phone_use",
+          "fatigue_cautions",
+          "overspeed",
+          "harsh_events",
+          "peak_hour"
+        ],
+        "title": "OperatorRow"
+      },
+      "OperatorState": {
+        "type": "string",
+        "enum": [
+          "calibrating",
+          "normal",
+          "caution",
+          "alarm"
+        ],
+        "title": "OperatorState"
+      },
+      "Position": {
+        "properties": {
+          "lat": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat"
+          },
+          "lon": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lon"
+          },
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
+          },
+          "accuracy_m": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Accuracy M"
+          },
+          "speed_kmh": {
+            "type": "number",
+            "maximum": 200.0,
+            "minimum": 0.0,
+            "title": "Speed Kmh"
+          },
+          "heading_deg": {
+            "type": "number",
+            "exclusiveMaximum": 360.0,
+            "minimum": 0.0,
+            "title": "Heading Deg"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lat",
+          "lon",
+          "x",
+          "y",
+          "accuracy_m",
+          "speed_kmh",
+          "heading_deg"
+        ],
+        "title": "Position"
+      },
+      "Road": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "points": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "points"
+        ],
+        "title": "Road"
+      },
+      "SessionOut": {
+        "properties": {
+          "supervisor_id": {
+            "type": "string",
+            "title": "Supervisor Id"
+          },
+          "display_name": {
+            "type": "string",
+            "title": "Display Name"
+          },
+          "site_name": {
+            "type": "string",
+            "title": "Site Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "supervisor_id",
+          "display_name",
+          "site_name",
+          "version"
+        ],
+        "title": "SessionOut"
+      },
+      "ShelfOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "truck_id": {
+            "type": "string",
+            "title": "Truck Id"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "shelved_by": {
+            "type": "string",
+            "title": "Shelved By"
+          },
+          "shelved_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Shelved At"
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Until"
+          },
+          "ended_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended At"
+          },
+          "ended_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended By"
+          },
+          "active": {
+            "type": "boolean",
+            "title": "Active"
+          },
+          "hidden_alerts": {
+            "type": "integer",
+            "title": "Hidden Alerts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "truck_id",
+          "kind",
+          "reason",
+          "shelved_by",
+          "shelved_at",
+          "until",
+          "ended_at",
+          "ended_by",
+          "active",
+          "hidden_alerts"
+        ],
+        "title": "ShelfOut"
+      },
+      "ShelveIn": {
+        "properties": {
+          "minutes": {
+            "type": "integer",
+            "maximum": 240.0,
+            "minimum": 15.0,
+            "title": "Minutes"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "title": "Reason"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "minutes",
+          "reason"
+        ],
+        "title": "ShelveIn",
+        "description": "Shelving is time-limited by design: at most four hours, and the reason is required."
+      },
+      "ShiftName": {
+        "type": "string",
+        "enum": [
+          "day",
+          "night"
+        ],
+        "title": "ShiftName"
+      },
+      "ShiftReport": {
+        "properties": {
+          "shift": {
+            "$ref": "#/components/schemas/ShiftName"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "title": "End"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "current_hour": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Hour"
+          },
+          "alerts": {
+            "type": "integer",
+            "title": "Alerts"
+          },
+          "critical": {
+            "type": "integer",
+            "title": "Critical"
+          },
+          "warning": {
+            "type": "integer",
+            "title": "Warning"
+          },
+          "records": {
+            "type": "integer",
+            "title": "Records"
+          },
+          "by_hour": {
+            "items": {
+              "$ref": "#/components/schemas/HourBucket"
+            },
+            "type": "array",
+            "title": "By Hour"
+          },
+          "by_kind": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Kind"
+          },
+          "operators": {
+            "items": {
+              "$ref": "#/components/schemas/OperatorRow"
+            },
+            "type": "array",
+            "title": "Operators"
+          },
+          "acknowledgements": {
+            "$ref": "#/components/schemas/AckStats"
+          },
+          "peak_alerts_10min": {
+            "type": "integer",
+            "title": "Peak Alerts 10Min"
+          },
+          "flood_windows": {
+            "type": "integer",
+            "title": "Flood Windows"
+          },
+          "shelves": {
+            "type": "integer",
+            "title": "Shelves"
+          }
+        },
+        "type": "object",
+        "required": [
+          "shift",
+          "day",
+          "start",
+          "end",
+          "timezone",
+          "current_hour",
+          "alerts",
+          "critical",
+          "warning",
+          "records",
+          "by_hour",
+          "by_kind",
+          "operators",
+          "acknowledgements",
+          "peak_alerts_10min",
+          "flood_windows",
+          "shelves"
+        ],
+        "title": "ShiftReport"
+      },
+      "SiteLayout": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "origin_lat": {
+            "type": "number",
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Origin Lat"
+          },
+          "origin_lon": {
+            "type": "number",
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Origin Lon"
+          },
+          "bounds": {
+            "prefixItems": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              }
+            ],
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 2,
+            "title": "Bounds"
+          },
+          "zones": {
+            "items": {
+              "$ref": "#/components/schemas/Zone"
+            },
+            "type": "array",
+            "title": "Zones"
+          },
+          "roads": {
+            "items": {
+              "$ref": "#/components/schemas/Road"
+            },
+            "type": "array",
+            "title": "Roads",
+            "default": []
+          },
+          "labels": {
+            "items": {
+              "$ref": "#/components/schemas/MapLabel"
+            },
+            "type": "array",
+            "title": "Labels",
+            "default": []
+          },
+          "pit_outline": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Pit Outline",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "origin_lat",
+          "origin_lon",
+          "bounds",
+          "zones"
+        ],
+        "title": "SiteLayout"
+      },
+      "SnapshotOut": {
+        "properties": {
+          "jpeg_base64": {
+            "type": "string",
+            "title": "Jpeg Base64"
+          },
+          "blurred": {
+            "type": "boolean",
+            "title": "Blurred"
+          }
+        },
+        "type": "object",
+        "required": [
+          "jpeg_base64",
+          "blurred"
+        ],
+        "title": "SnapshotOut"
+      },
+      "SnapshotPolicy": {
+        "type": "string",
+        "enum": [
+          "off",
+          "blurred",
+          "evidence"
+        ],
+        "title": "SnapshotPolicy",
+        "description": "``off`` sends no image; ``blurred`` sends a downscaled, face-blurred one; ``evidence`` skips the blur."
+      },
+      "ThresholdsUpdate": {
+        "properties": {
+          "fatigue": {
+            "$ref": "#/components/schemas/FatigueThresholds"
+          },
+          "alarm": {
+            "$ref": "#/components/schemas/AlarmTiming"
+          },
+          "compliance": {
+            "$ref": "#/components/schemas/ComplianceThresholds"
+          },
+          "snapshot_policy": {
+            "$ref": "#/components/schemas/SnapshotPolicy"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "fatigue",
+          "alarm",
+          "compliance",
+          "snapshot_policy"
+        ],
+        "title": "ThresholdsUpdate",
+        "description": "What a supervisor may change from the console; the site layout is managed separately."
+      },
+      "TruckOut": {
+        "properties": {
+          "truck_id": {
+            "type": "string",
+            "title": "Truck Id"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "device_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device Id"
+          },
+          "operator_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Id"
+          },
+          "operator_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Operator Name"
+          },
+          "connectivity": {
+            "$ref": "#/components/schemas/Connectivity"
+          },
+          "state": {
+            "type": "string",
+            "title": "State"
+          },
+          "calibration": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Calibration"
+          },
+          "face_visible": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Face Visible"
+          },
+          "last_heartbeat_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Heartbeat At"
+          },
+          "heartbeat_age_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heartbeat Age S"
+          },
+          "x": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X"
+          },
+          "y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Y"
+          },
+          "speed_kmh": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speed Kmh"
+          },
+          "heading_deg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Heading Deg"
+          },
+          "zone_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zone Id"
+          },
+          "perclos": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Perclos"
+          },
+          "outbox_depth": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outbox Depth"
+          },
+          "oldest_pending_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oldest Pending S"
+          },
+          "config_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Config Version"
+          },
+          "agent_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Version"
+          },
+          "open_alerts": {
+            "type": "integer",
+            "title": "Open Alerts"
+          },
+          "shelved_alerts": {
+            "type": "integer",
+            "title": "Shelved Alerts"
+          },
+          "top_severity": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Top Severity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "truck_id",
+          "model",
+          "device_id",
+          "operator_id",
+          "operator_name",
+          "connectivity",
+          "state",
+          "calibration",
+          "face_visible",
+          "last_heartbeat_at",
+          "heartbeat_age_s",
+          "x",
+          "y",
+          "speed_kmh",
+          "heading_deg",
+          "zone_id",
+          "perclos",
+          "outbox_depth",
+          "oldest_pending_s",
+          "config_version",
+          "agent_version",
+          "open_alerts",
+          "shelved_alerts",
+          "top_severity"
+        ],
+        "title": "TruckOut"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Zone": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 1,
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/ZoneKind"
+          },
+          "polygon": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Polygon"
+          },
+          "speed_limit_kmh": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 80.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speed Limit Kmh"
+          },
+          "no_stop": {
+            "type": "boolean",
+            "title": "No Stop",
+            "default": false
+          },
+          "grade_pct": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Grade Pct",
+            "description": "Design grade of a ramp, from the survey",
+            "default": 0.0
+          },
+          "ascent_heading_deg": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMaximum": 360.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ascent Heading Deg",
+            "description": "Heading of uphill travel"
+          },
+          "label_at": {
+            "anyOf": [
+              {
+                "prefixItems": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "number"
+                  }
+                ],
+                "type": "array",
+                "maxItems": 2,
+                "minItems": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label At",
+            "description": "Where the map writes the zone name, if not its centre"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "polygon"
+        ],
+        "title": "Zone"
+      },
+      "ZoneKind": {
+        "type": "string",
+        "enum": [
+          "ramp",
+          "crusher",
+          "workshop",
+          "intersection",
+          "loading",
+          "dump"
+        ],
+        "title": "ZoneKind"
+      }
+    }
+  }
+}
